@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randika Achinthani - AI/ML Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #c084fc, #f9a8d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            text-transform: capitalize;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c084fc;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 128px;
+            padding-bottom: 80px;
+        }
+
+        .hero-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .hero-badge i {
+            color: #c084fc;
+            font-size: 1.5rem;
+        }
+
+        .hero-badge span {
+            color: #c084fc;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff, #d8b4fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            margin-bottom: 32px;
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #9333ea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #7e22ce;
+        }
+
+        .btn-secondary {
+            background: #1e293b;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #334155;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .bg-dark {
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 48px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #c084fc;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .skill-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            transform: scale(1.02);
+        }
+
+        .skill-card h3 {
+            color: #c084fc;
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: rgba(147, 51, 234, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            transform: scale(1.05);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .project-card h3 {
+            color: #d8b4fe;
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+
+        .project-badge {
+            background: rgba(147, 51, 234, 0.5);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+
+        .project-description {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: #334155;
+            color: #d1d5db;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+
+        /* Experience Section */
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .experience-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 8px;
+        }
+
+        .experience-card h3 {
+            color: #d8b4fe;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .current-badge {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+
+        .company-name {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            margin-bottom: 8px;
+        }
+
+        .experience-period {
+            color: #9ca3af;
+        }
+
+        /* Education & Achievements */
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 48px;
+        }
+
+        .education-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .education-card h3 {
+            color: #d8b4fe;
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .education-card p {
+            color: #d1d5db;
+            margin-bottom: 4px;
+        }
+
+        .education-card .year {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .achievement-item {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .achievement-item p {
+            color: #d1d5db;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+
+        .contact-section p {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            margin-bottom: 32px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.125rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 32px 0;
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .projects-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">RA</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="fas fa-brain"></i>
+                <span>AI/ML Engineer</span>
+            </div>
+            <h1>Randika Achinthani</h1>
+            <p class="hero-description">
+                Passionate AI/ML enthusiast specializing in predictive modeling, deep learning, NLP, and AI-focused 
+                application development. Building innovative solutions at the intersection of artificial intelligence 
+                and real-world problems.
+            </p>
+            <div class="hero-buttons">
+                <a href="mailto:galagamagerandika@gmail.com" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    Get in Touch
+                </a>
+                <a href="https://github.com/Randika01" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-github"></i>
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/r-achinthani" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn
+                </a>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Kalutara, Sri Lanka</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+94 71 188 5968</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="bg-dark">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-code"></i>
+                Technical Expertise
+            </h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">PHP</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>ML/DL Frameworks</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">Keras</span>
+                        <span class="skill-tag">Scikit-learn</span>
+                        <span class="skill-tag">Hugging Face</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>AI Specialties</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">CNNs</span>
+                        <span class="skill-tag">LSTMs</span>
+                        <span class="skill-tag">Transformers</span>
+                        <span class="skill-tag">Computer Vision</span>
+                        <span class="skill-tag">NLP</span>
+                        <span class="skill-tag">LLM Fine-tuning</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Tools & Technologies</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">OpenCV</span>
+                        <span class="skill-tag">YOLO</span>
+                        <span class="skill-tag">Git/GitHub</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">Firebase</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-sparkles"></i>
+                Featured Projects
+            </h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>AI-Powered Legal Platform</h3>
+                        <span class="project-badge">Industrial</span>
+                    </div>
+                    <p class="project-description">
+                        Intelligent legal research platform leveraging LLMs for case analysis and provision retrieval
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Llama</span>
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">Transformers</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>AI Fashion Design Platform</h3>
+                        <span class="project-badge">Industrial</span>
+                    </div>
+                    <p class="project-description">
+                        Mobile app using generative AI and computer vision for personalized fashion recommendations
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Diffusers</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">Firebase</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Crop Recommendation System</h3>
+                        <span class="project-badge">Industrial</span>
+                    </div>
+                    <p class="project-description">
+                        ML-powered agricultural solution with 4 models for optimized crop selection
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Machine Learning</span>
+                        <span class="tech-tag">SQLite</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Vehicle Valuation AI</h3>
+                        <span class="project-badge">Industrial</span>
+                    </div>
+                    <p class="project-description">
+                        Computer vision system for automated vehicle condition assessment and pricing
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Computer Vision</span>
+                        <span class="tech-tag">Deep Learning</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Autonomous Car with Object Detection</h3>
+                        <span class="project-badge">Academic</span>
+                    </div>
+                    <p class="project-description">
+                        Real-time object detection and live video streaming with ESP32
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">ESP32</span>
+                        <span class="tech-tag">Computer Vision</span>
+                        <span class="tech-tag">IoT</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Parallelized Dijkstra's Algorithm</h3>
+                        <span class="project-badge">Academic</span>
+                    </div>
+                    <p class="project-description">
+                        High-performance pathfinding using parallel computing techniques
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Multiprocessing</span>
+                        <span class="tech-tag">Algorithms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="bg-dark">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-briefcase"></i>
+                Professional Experience
+            </h2>
+            <div class="experience-list">
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <h3>AI/ML Engineer</h3>
+                        <span class="current-badge">Current</span>
+                    </div>
+                    <p class="company-name">Novascript Pvt Ltd</p>
+                    <p class="experience-period">November 2025 - Present • Sri Lanka</p>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <h3>AI & Machine Learning Developer Intern</h3>
+                    </div>
+                    <p class="company-name">Novascript Pvt Ltd</p>
+                    <p class="experience-period">April 2025 - October 2025 • Sri Lanka</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Achievements -->
+    <section>
+        <div class="container">
+            <div class="two-column">
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        Education
+                    </h2>
+                    <div class="education-card">
+                        <h3>B.Sc. (Hons) in Computer Science</h3>
+                        <p>Wayamba University of Sri Lanka</p>
+                        <p class="year">Expected Completion: 2025</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-award"></i>
+                        Achievements
+                    </h2>
+                    <div class="achievement-item">
+                        <p>Dean's List Award - 3.94 GPA (2021/2022)</p>
+                    </div>
+                    <div class="achievement-item">
+                        <p>Dean's List Award - 3.74 GPA (2020/2021)</p>
+                    </div>
+                    <div class="achievement-item">
+                        <p>Merit Award - Python Workshop (PyData Sri Lanka)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-dark contact-section">
+        <div class="container">
+            <h2>Let's Build Something Amazing</h2>
+            <p>
+                I'm actively seeking opportunities in AI/ML engineering. Let's connect and discuss how I can contribute to your team.
+            </p>
+            <div class="contact-buttons">
+                <a href="mailto:galagamagerandika@gmail.com" class="btn btn-primary btn-large">
+                    <i class="fas fa-envelope"></i>
+                    Email Me
+                </a>
+                <a href="https://www.linkedin.com/in/r-achinthani" target="_blank" class="btn btn-secondary btn-large">
+                    <i class="fab fa-linkedin"></i>
+                    Connect on LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Randika Achinthani. Building the future with AI.</p>
+        </div>
+    </footer>
+</body>
+</html>
